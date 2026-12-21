@@ -52,6 +52,12 @@ public class ClientInfo {
         return true;
     }
 
+
+    @Override
+    public String toString() {
+        return "ClientInfo [address=" + address + ", udpPort=" + udpPort + "]";
+    }
+
     
     
 }
