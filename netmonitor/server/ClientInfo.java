@@ -14,7 +14,13 @@ public class ClientInfo {
     }
 
 
-    
+    public InetAddress getAddress() {
+        return address;
+    }
+
+    public int getUdpPort() {
+        return udpPort;
+    }
 
     
 
