@@ -12,4 +12,10 @@ public class ClientRegistry {
             System.out.println("[REGISTRE] Client registrat: " + info);
         }
     }
+
+    public synchronized void eliminarClient(ClientInfo info) {
+        if (clients.remove(info)) {
+            System.out.println("[REGISTRE] Client eliminat: " + info);
+        }
+    }
 }
