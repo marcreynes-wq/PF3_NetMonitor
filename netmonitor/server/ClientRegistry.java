@@ -18,4 +18,8 @@ public class ClientRegistry {
             System.out.println("[REGISTRE] Client eliminat: " + info);
         }
     }
+
+    public synchronized int getTotalClients() {
+        return clients.size();
+    }
 }
