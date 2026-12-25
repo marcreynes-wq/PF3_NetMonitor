@@ -73,6 +73,21 @@ public class ClientHandler {
                     out.println("ERROR|Comanda desconeguda"); 
                 } 
             }
+
+        } catch (IOException e) {
+            System.out.println("[CLIENT HANDLER] Connexió tancada o interrompuda per al client " + clientIp);
+        } catch (NumberFormatException e) { 
+            System.err.println("[CLIENT HANDLER] Port UDP no vàlid rebut en handshake");
+        } finally {
+            // Neteja garantida en desconnexió normal o abrupta 
+            if (clientInfo != null) { 
+                registry.eliminarClient(clientInfo); 
+                broadcaster.broadcast("CLIENT\_LEFT|" + clientIp + " s'ha desconnectat"); 
+                broadcaster.broadcast("TOTAL|Actualment hi ha " + registry.getTotalClients() + " clients connectats"); 
+            } 
+            try { 
+                if (!socket.isClosed()) socket.close(); 
+            } catch (IOException ignored) {}
         }
     }
     
