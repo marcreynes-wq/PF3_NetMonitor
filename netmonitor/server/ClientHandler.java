@@ -37,6 +37,15 @@ public class ClientHandler {
                 out.println("ERROR|Handshake UDPPORT requerit"); 
                 return; 
             }
+            int udpPort = Integer.parseInt(lineHandshake.substring(8).trim()); 
+            clientInfo = new ClientInfo(socket.getInetAddress(), udpPort); 
+            
+            // Registre en el monitor registry.registrarClient(clientInfo); 
+            // Notificacions UDP d'entrada 
+            broadcaster.broadcast("NEW\_CLIENT|" + clientIp + " s'ha connectat"); 
+            broadcaster.broadcast("TOTAL|Actualment hi ha " + registry.getTotalClients() + " clients connectats"); 
+            
+            out.println("OK|Handshake completat");
         }
     }
     
