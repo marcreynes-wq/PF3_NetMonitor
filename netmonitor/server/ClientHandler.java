@@ -46,6 +46,33 @@ public class ClientHandler {
             broadcaster.broadcast("TOTAL|Actualment hi ha " + registry.getTotalClients() + " clients connectats"); 
             
             out.println("OK|Handshake completat");
+
+            // FASE 2: Bucle de comandes TCP String request; 
+            while ((request = in.readLine()) != null) { request = request.trim(); 
+                if (request.equals("TIME")) { 
+                    String now = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss")); 
+                    out.println("TIME|" + now); 
+                } else if (request.startsWith("ECHO ")) { 
+                    String text = request.substring(5); 
+                    out.println("OK"); 
+                    broadcaster.broadcast("MSG|" + clientIp + ": " + text); 
+                } else if (request.equals("COUNT")) {
+                    out.println("CLIENTS|" + registry.getTotalClients()); 
+                } else if (request.equals("BYE")) { 
+                    out.println("BYE"); break; 
+                } else if (request.equals("SHUTDOWN")) { 
+                    InetAddress remoteAddr = socket.getInetAddress(); 
+                    if (remoteAddr.isLoopbackAddress()) { 
+                        out.println("OK|Aturant servidor"); 
+                        broadcaster.broadcast("SERVER\_DOWN|El servidor s'apaga"); 
+                        server.stopServer(); break; 
+                    } else { 
+                        out.println("ERROR|Permís denegat"); 
+                    } 
+                } else { 
+                    out.println("ERROR|Comanda desconeguda"); 
+                } 
+            }
         }
     }
     
