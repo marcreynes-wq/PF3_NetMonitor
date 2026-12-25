@@ -22,4 +22,14 @@ public class ClientRegistry {
     public synchronized int getTotalClients() {
         return clients.size();
     }
+
+    /**
+     * Retorna una còpia defensiva de la llista de clients.
+     * Permet a UdpBroadcaster iterar i enviar paquets per xarxa sense mantenir
+     * el bloqueig sobre el monitor, evitant bloquejos i ConcurrentModificationException.
+     */
+    public synchronized List<ClientInfo> obtenirCopiaClients() {
+        return new ArrayList<>(clients);
+    }
+
 }
