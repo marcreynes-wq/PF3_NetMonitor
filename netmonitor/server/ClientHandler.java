@@ -21,7 +21,23 @@ public class ClientHandler {
         this.registry = registry; 
         this.broadcaster = broadcaster; 
         this.server = server;
+    }
 
+    @Override
+    public void run() {
+        String clientIp = socket.getInetAddress().getHostAddress();
+
+        try (
+            BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream())); 
+            PrintWriter out = new PrintWriter(socket.getOutputStream(), true)
+        ){
+            // FASE 1: Handshake (Lectura de UDPPORT
+            String lineHandshake = in.readLine(); 
+            if (lineHandshake == null || !lineHandshake.startsWith("UDPPORT ")) { 
+                out.println("ERROR|Handshake UDPPORT requerit"); 
+                return; 
+            }
+        }
     }
     
 }
