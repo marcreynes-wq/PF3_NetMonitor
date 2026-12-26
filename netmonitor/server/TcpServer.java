@@ -11,7 +11,7 @@ public class TcpServer {
     private final ClientRegistry registry;
     private final UdpBroadcaster broadcaster;
     private final ExecutorService threadPool;
-    private final ServerSocket serverSocket;
+    private ServerSocket serverSocket;
     private volatile boolean running = true;
 
     public TcpServer() throws IOException {
