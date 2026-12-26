@@ -22,6 +22,14 @@ public class TcpClient {
             PrintWriter out = new PrintWriter(socketTcp.getOutputStream(), true);
             Scanner scanner = new Scanner(System.in)
         ) {
+            int localUdpPort = socketUdp.getLocalPort();
+            System.out.println("[CLIENT] Connectat via TCP a " + SERVER_HOST + ":" + SERVER_PORT_TCP);
+            System.out.println("[CLIENT] Port UDP dinàmic assignat: " + localUdpPort);
+
+            // 1. Handshake inicial: UDPPORT <port_udp>
+            out.println("UDPPORT " + localUdpPort);
+            String handshakeResponse = in.readLine();
+            System.out.println("[SERVIDOR] " + handshakeResponse);
             
         } catch (IOException e) {
             System.err.println("[CLIENT] Error de connexió: " + e.getMessage());
