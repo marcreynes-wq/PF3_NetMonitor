@@ -63,8 +63,17 @@ public class TcpClient {
                         System.out.println("[RESPOSTA] " + in.readLine());
                         running = false;
                     }
+                    case "5" -> {
+                        out.println("SHUTDOWN");
+                        System.out.println("[RESPOSTA] " + in.readLine());
+                        running = false;
+                    }
+                    default -> System.out.println("Opció no vàlida.");
                 }
             }
+
+            // Tancament net del socket UDP per aturar el fil d'escolta
+            socketUdp.close();
 
             
         } catch (IOException e) {
