@@ -20,6 +20,31 @@ public class TcpServer {
         this.threadPool = Executors.newCachedThreadPool();
     }
 
+    public void start() {
+        try {
+            serverSocket = new ServerSocket(PORT_TCP);
+            System.out.println("[TCP SERVER] Escoltant al port " + PORT_TCP + "...");
+
+            while(running) {
+                try {
+                    Socket clientSocket = serverSocket.accept();
+                    threadPool.execute(new ClientHandler(clientSocket, registry, broadcaster, this));
+                } catch (IOException e) {
+                    if (!running) {
+                        System.out.println("[TCP SERVER] Servidor aturat correctament.");
+                        break;
+                    }
+                    System.err.println("[TCP SERVER] Error acceptant connexió: " + e.getMessage());
+                }
+            }
+            
+        } catch (IOException e) {
+            System.err.println("[TCP SERVER] Error fatal al servidor: " + e.getMessage());
+        } finally {
+            stopServer();
+        }
+    }
+
     
     
 }
