@@ -56,5 +56,14 @@ public class TcpServer {
         broadcaster.close();
         threadPool.shutdownNow();
     }
+
+    public static void main(String[] args) {
+        try {
+            TcpServer server = new TcpServer();
+            server.start();
+        } catch (IOException e) {
+            System.err.println("No s'ha pogut iniciar NetMonitor Server: " + e.getMessage());
+        }
+    }
     
 }
