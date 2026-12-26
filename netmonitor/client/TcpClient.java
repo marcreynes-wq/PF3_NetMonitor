@@ -57,6 +57,10 @@ public class TcpClient {
                     case "3" -> {
                         out.println("COUNT");
                         System.out.println("[RESPOSTA] " + in.readLine());
+                    }
+                    case "4" -> {
+                        out.println("BYE");
+                        System.out.println("[RESPOSTA] " + in.readLine());
                         running = false;
                     }
                 }
