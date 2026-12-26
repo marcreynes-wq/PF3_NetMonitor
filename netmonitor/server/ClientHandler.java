@@ -9,7 +9,7 @@ import java.net.Socket;
 import java.time.LocalTime; 
 import java.time.format.DateTimeFormatter;
 
-public class ClientHandler {
+public class ClientHandler implements Runnable {
     private final Socket socket;
     private final ClientRegistry registry;
     private final UdpBroadcaster broadcaster;
@@ -40,14 +40,17 @@ public class ClientHandler {
             int udpPort = Integer.parseInt(lineHandshake.substring(8).trim()); 
             clientInfo = new ClientInfo(socket.getInetAddress(), udpPort); 
             
-            // Registre en el monitor registry.registrarClient(clientInfo); 
+            // Registre en el monitor 
+            registry.registrarClient(clientInfo);
+
             // Notificacions UDP d'entrada 
-            broadcaster.broadcast("NEW\_CLIENT|" + clientIp + " s'ha connectat"); 
+            broadcaster.broadcast("NEW_CLIENT|" + clientIp + " s'ha connectat"); 
             broadcaster.broadcast("TOTAL|Actualment hi ha " + registry.getTotalClients() + " clients connectats"); 
             
             out.println("OK|Handshake completat");
 
-            // FASE 2: Bucle de comandes TCP String request; 
+            // FASE 2: Bucle de comandes TCP 
+            String request; 
             while ((request = in.readLine()) != null) { request = request.trim(); 
                 if (request.equals("TIME")) { 
                     String now = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss")); 
@@ -64,8 +67,9 @@ public class ClientHandler {
                     InetAddress remoteAddr = socket.getInetAddress(); 
                     if (remoteAddr.isLoopbackAddress()) { 
                         out.println("OK|Aturant servidor"); 
-                        broadcaster.broadcast("SERVER\_DOWN|El servidor s'apaga"); 
-                        server.stopServer(); break; 
+                        broadcaster.broadcast("SERVER_DOWN|El servidor s'apaga"); 
+                        server.stopServer(); 
+                        break; 
                     } else { 
                         out.println("ERROR|Permís denegat"); 
                     } 
@@ -82,7 +86,7 @@ public class ClientHandler {
             // Neteja garantida en desconnexió normal o abrupta 
             if (clientInfo != null) { 
                 registry.eliminarClient(clientInfo); 
-                broadcaster.broadcast("CLIENT\_LEFT|" + clientIp + " s'ha desconnectat"); 
+                broadcaster.broadcast("CLIENT_LEFT|" + clientIp + " s'ha desconnectat"); 
                 broadcaster.broadcast("TOTAL|Actualment hi ha " + registry.getTotalClients() + " clients connectats"); 
             } 
             try { 
