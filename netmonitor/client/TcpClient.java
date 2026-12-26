@@ -30,6 +30,14 @@ public class TcpClient {
             out.println("UDPPORT " + localUdpPort);
             String handshakeResponse = in.readLine();
             System.out.println("[SERVIDOR] " + handshakeResponse);
+
+            // 2. Llançament del fil d'escolta UDP
+            Thread listenerThread = new Thread(new UdpNotificationListener(socketUdp));
+            listenerThread.setDaemon(true);
+            listenerThread.start();
+
+            
+
             
         } catch (IOException e) {
             System.err.println("[CLIENT] Error de connexió: " + e.getMessage());
