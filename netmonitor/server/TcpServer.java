@@ -45,6 +45,16 @@ public class TcpServer {
         }
     }
 
-    
+    public synchronized void stopServer() {
+        if (!running) return;
+        running = false;
+        try {
+            if (serverSocket != null && !serverSocket.isClosed()) {
+                serverSocket.close();
+            }
+        } catch (IOException ignored) {}
+        broadcaster.close();
+        threadPool.shutdownNow();
+    }
     
 }
