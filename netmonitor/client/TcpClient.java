@@ -36,7 +36,26 @@ public class TcpClient {
             listenerThread.setDaemon(true);
             listenerThread.start();
 
-            
+            // 3. Menú Interactiu TCP
+            boolean running = true;
+            while (running) {
+                mostrarMenu();
+                System.out.print("> ");
+                String opcio = scanner.nextLine().trim();
+
+                switch (opcio) {
+                    case "1" -> {
+                        out.println("TIME");
+                        System.out.println("[RESPOSTA] " + in.readLine());
+                    }
+                    case "2" -> {
+                        System.out.println("Escriu el missatge a difondre: ");
+                        String text = scanner.nextLine();
+                        out.println("ECHO " + text);
+                        System.out.println("[RESPOSTA] " + in.readLine());
+                    }
+                }
+            }
 
             
         } catch (IOException e) {
