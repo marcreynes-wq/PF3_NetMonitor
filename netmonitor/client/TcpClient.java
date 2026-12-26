@@ -81,4 +81,13 @@ public class TcpClient {
         }
         System.out.println("[CLIENT] Sessió finalitzada.");
     }
+
+    private static void mostrarMenu() {
+        System.out.println("\n--- Menú de Comandes ---");
+        System.out.println("1. Consultar Hora (TIME)");
+        System.out.println("2. Enviar Missatge Global (ECHO)");
+        System.out.println("3. Consultar Total Clients (COUNT)");
+        System.out.println("4. Sortir de la Sessió (BYE)");
+        System.out.println("5. Aturar Servidor (SHUTDOWN - Només Local)");
+    }
 }
